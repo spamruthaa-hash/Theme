@@ -1,0 +1,342 @@
+.dm-note {
+  --note-duration: 480ms;
+  --note-enter: 620ms;
+  --note-ease: cubic-bezier(0.33, 0, 0.2, 1);
+
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  background: #fbfbfb;
+}
+
+.dm-note__underlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  transition: opacity var(--note-enter) var(--note-ease);
+}
+
+.dm-note__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity var(--note-enter) var(--note-ease);
+  cursor: pointer;
+}
+
+.dm-note__modal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: min(652px, calc(100% - 32px));
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 4px 8px rgba(39, 40, 51, 0.4);
+  transform: translate(-50%, calc(-50% - 18px));
+  opacity: 0;
+  transition:
+    transform var(--note-enter) var(--note-ease),
+    opacity var(--note-enter) var(--note-ease);
+  will-change: transform, opacity;
+}
+
+.dm-note.is-ready .dm-note__underlay,
+.dm-note.is-leaving .dm-note__underlay {
+  opacity: 1;
+}
+
+.dm-note.is-ready .dm-note__scrim {
+  opacity: 1;
+}
+
+.dm-note.is-ready .dm-note__modal {
+  transform: translate(-50%, -50%);
+  opacity: 1;
+}
+
+.dm-note.is-leaving .dm-note__scrim {
+  opacity: 0;
+  pointer-events: none;
+  transition-duration: var(--note-duration);
+}
+
+.dm-note.is-leaving .dm-note__modal {
+  transform: translate(-50%, calc(-50% + 72px));
+  opacity: 0;
+  pointer-events: none;
+  transition-duration: var(--note-duration);
+}
+
+.dm-note__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 16px 16px 24px;
+  border-bottom: 1px solid #e7e7ed;
+}
+
+.dm-note__title {
+  flex: 1;
+  margin: 0;
+  font-family: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 24px;
+  color: #35424d;
+}
+
+.dm-note__close {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 8px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.dm-note__close:hover {
+  background: rgba(53, 66, 77, 0.06);
+}
+
+.dm-note__close:focus-visible {
+  outline: 2px solid #1c40ca;
+  outline-offset: 1px;
+}
+
+.dm-note__body {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px;
+  min-height: 239px;
+}
+
+.dm-note__body--new-year {
+  align-items: flex-start;
+  min-height: 0;
+}
+
+.dm-note--new-year .dm-note__copy {
+  gap: 16px;
+}
+
+.dm-note--new-year {
+  --note-tilt: -4deg;
+  --note-paper-enter: 780ms;
+  --note-paper-ease: cubic-bezier(0.22, 0.82, 0.2, 1);
+}
+
+/* Shared-letter feel: paper drifts in slightly askew, then settles at -4°. */
+.dm-note--new-year .dm-note__modal,
+.dm-note--new-year.is-entering .dm-note__modal {
+  opacity: 0;
+  transform: translate(-46%, calc(-50% - 42px)) rotate(-10deg) scale(0.985);
+  box-shadow: 0 18px 36px rgba(39, 40, 51, 0.16);
+  transition: none;
+}
+
+.dm-note--new-year.is-ready .dm-note__modal {
+  opacity: 1;
+  transform: translate(-50%, -50%) rotate(var(--note-tilt));
+  box-shadow: 0 4px 8px rgba(39, 40, 51, 0.4);
+  animation: dm-ny-paper-in var(--note-paper-enter) var(--note-paper-ease) both;
+}
+
+.dm-note--new-year.is-leaving .dm-note__modal {
+  animation: none;
+  opacity: 0;
+  transform: translate(-54%, calc(-50% + 28px)) rotate(-7deg) scale(0.99);
+  box-shadow: 0 10px 22px rgba(39, 40, 51, 0.18);
+  transition:
+    transform var(--note-duration) var(--note-paper-ease),
+    opacity var(--note-duration) var(--note-paper-ease),
+    box-shadow var(--note-duration) var(--note-paper-ease);
+}
+
+@keyframes dm-ny-paper-in {
+  0% {
+    opacity: 0;
+    transform: translate(-46%, calc(-50% - 42px)) rotate(-10deg) scale(0.985);
+    box-shadow: 0 18px 36px rgba(39, 40, 51, 0.16);
+  }
+
+  62% {
+    opacity: 1;
+    transform: translate(-50.4%, calc(-50% + 3px)) rotate(-5deg) scale(1.005);
+    box-shadow: 0 8px 18px rgba(39, 40, 51, 0.28);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--note-tilt));
+    box-shadow: 0 4px 8px rgba(39, 40, 51, 0.4);
+  }
+}
+
+.dm-note__feedback {
+  appearance: none;
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: #1c40ca;
+  text-decoration: underline;
+  text-underline-position: from-font;
+  cursor: pointer;
+  text-align: left;
+}
+
+.dm-note__feedback:hover {
+  color: #1633a3;
+}
+
+.dm-note__feedback:focus-visible {
+  outline: 2px solid #1c40ca;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.dm-note__closing {
+  color: #4c5861;
+}
+
+.dm-note__closing strong {
+  font-weight: 700;
+  color: #4c5861;
+}
+
+.dm-note__signoff--team {
+  margin: 0;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.dm-note__copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-family: 'Source Code Pro', ui-monospace, monospace;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.dm-note__greeting {
+  margin: 0;
+  font-weight: 500;
+  color: #2b3136;
+}
+
+.dm-note__message {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #4c5861;
+  font-weight: 400;
+}
+
+.dm-note__message p {
+  margin: 0;
+}
+
+.dm-note__signoff {
+  margin: 12px 0 0;
+  color: #22272b;
+  font-weight: 400;
+  min-height: 24px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.dm-note__cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  background: #22272b;
+  border-radius: 1px;
+  animation: dm-note-cursor-blink 1.05s steps(1, end) infinite;
+  flex-shrink: 0;
+}
+
+@keyframes dm-note-cursor-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.dm-note__footer {
+  height: 32px;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+@media (max-width: 720px) {
+  .dm-note__body {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dm-note__underlay,
+  .dm-note__scrim,
+  .dm-note__modal {
+    transition: none;
+    opacity: 1;
+  }
+
+  .dm-note__modal {
+    transform: translate(-50%, -50%);
+  }
+
+  .dm-note--new-year .dm-note__modal,
+  .dm-note--new-year.is-entering .dm-note__modal,
+  .dm-note--new-year.is-ready .dm-note__modal,
+  .dm-note--new-year.is-leaving .dm-note__modal {
+    animation: none;
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(var(--note-tilt));
+    box-shadow: 0 4px 8px rgba(39, 40, 51, 0.4);
+    transition: none;
+  }
+
+  .dm-note__cursor {
+    animation: none;
+    opacity: 1;
+  }
+}

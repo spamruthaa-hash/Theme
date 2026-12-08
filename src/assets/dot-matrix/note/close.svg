@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icon-times">
+<mask id="mask0_0_23937" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="1" y="1" width="14" height="14">
+<path id="times" d="M9.28797 7.90008L14.4942 2.69383C15.4192 1.76883 14.0317 0.378208 13.1067 1.30633L7.90047 6.51258L2.69422 1.30633C1.76922 0.378208 0.378597 1.76883 1.30672 2.69383L6.51297 7.90008L1.30672 13.1063C0.378597 14.0345 1.7661 15.422 2.69422 14.4938L7.90047 9.28758L13.1067 14.4938C14.0348 15.422 15.4223 14.0345 14.4942 13.1063L9.28797 7.90008Z" fill="#6B6C7E"/>
+</mask>
+<g mask="url(#mask0_0_23937)">
+<rect id="Color Fill" width="16" height="16" fill="#35424D"/>
+</g>
+</g>
+</svg>

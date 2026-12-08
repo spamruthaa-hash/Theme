@@ -1,0 +1,16 @@
+.dm-note__tree {
+  display: block;
+  width: 225px;
+  height: 249px;
+  flex-shrink: 0;
+  cursor: default;
+  touch-action: none;
+}
+
+@media (max-width: 720px) {
+  .dm-note__tree {
+    width: 160px;
+    height: auto;
+    aspect-ratio: 225 / 249;
+  }
+}

@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="upload">
+<mask id="mask0_0_42" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20">
+<rect id="Bounding box" width="20" height="20" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_0_42)">
+<path id="upload_2" d="M9.16683 13.333V6.54134L7.00016 8.70801L5.8335 7.49967L10.0002 3.33301L14.1668 7.49967L13.0002 8.70801L10.8335 6.54134V13.333H9.16683ZM5.00016 16.6663C4.54183 16.6663 4.14947 16.5031 3.82308 16.1768C3.49669 15.8504 3.3335 15.458 3.3335 14.9997V12.4997H5.00016V14.9997H15.0002V12.4997H16.6668V14.9997C16.6668 15.458 16.5036 15.8504 16.1772 16.1768C15.8509 16.5031 15.4585 16.6663 15.0002 16.6663H5.00016Z" fill="#1C40CA"/>
+</g>
+</g>
+</svg>

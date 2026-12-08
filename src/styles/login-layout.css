@@ -1,0 +1,230 @@
+/**
+ * Shared login shell for Dot Matrix + Pixel Art.
+ * Logo, login card, and TNQTECH footer stay in one centered group
+ * so switching flows does not shift spacing or placement.
+ */
+.login-shell {
+  --login-bg: #fbfbfb;
+  --login-title: #35424d;
+  --login-text: #20282e;
+  --login-muted: #9aa1a6;
+  --login-footer: #868e94;
+  --login-border: #eceeee;
+  --login-input-border: #d7d9db;
+  --login-blue: #1c40ca;
+  --login-shadow: 0px 1.778px 1.333px rgba(114, 114, 114, 0.12);
+  --login-layer-width: 480px;
+  --login-layer-gap: 40px;
+  --login-footer-pull: -8px;
+  --login-pad-y: 2rem;
+  --login-pad-x: 1rem;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--login-bg);
+  font-family: 'Source Sans 3', 'Source Sans Pro', 'Segoe UI', sans-serif;
+  box-sizing: border-box;
+}
+
+.login-shell__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+  padding: var(--login-pad-y) var(--login-pad-x);
+  box-sizing: border-box;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.login-shell__layer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--login-layer-gap);
+  width: min(var(--login-layer-width), 100%);
+  overflow: visible;
+}
+
+.login-shell__layer > .login-shell__footer {
+  margin-top: var(--login-footer-pull);
+}
+
+.login-shell__brand-logo {
+  display: block;
+  width: 170px;
+  height: 49px;
+  object-fit: contain;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.login-shell__card-slot {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+}
+
+.login-shell__card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  width: 100%;
+  padding: 24px 32px 40px;
+  background: #fff;
+  border: 1px solid var(--login-border);
+  border-radius: 4px;
+  box-shadow: var(--login-shadow);
+}
+
+.login-shell__title {
+  margin: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--login-title);
+}
+
+.login-shell__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.login-shell__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.login-shell__label {
+  font-size: 16px;
+  line-height: 16px;
+  color: var(--login-text);
+}
+
+.login-shell__control {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.login-shell__input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  border: 1px solid var(--login-input-border);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--login-text);
+  font: inherit;
+  font-size: 16px;
+  line-height: 24px;
+  min-height: 32px;
+}
+
+.login-shell__input--password {
+  padding-right: 36px;
+}
+
+.login-shell__input::placeholder {
+  color: var(--login-muted);
+}
+
+.login-shell__input:focus {
+  outline: 2px solid color-mix(in srgb, var(--login-blue) 35%, white);
+  outline-offset: 1px;
+}
+
+.login-shell__visibility {
+  appearance: none;
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.login-shell__submit {
+  appearance: none;
+  width: 100%;
+  padding: 8px;
+  border: none;
+  border-radius: 4px;
+  background: var(--login-blue);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.login-shell__submit:hover {
+  background: #1635b0;
+}
+
+.login-shell__footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--login-footer);
+  font-size: 19px;
+  font-weight: 300;
+  letter-spacing: 0.57px;
+  line-height: normal;
+}
+
+.login-shell__tnq {
+  display: block;
+  height: 16.61px;
+  width: auto;
+}
+
+.login-shell__content .login-logo,
+.login-shell__content .login-shell__card,
+.login-shell__content .login-shell__visibility,
+.login-shell__content .login-shell__submit,
+.login-shell__content input {
+  pointer-events: auto;
+}
+
+@media (max-width: 560px) {
+  .login-shell {
+    --login-layer-gap: 32px;
+    --login-footer-pull: 0px;
+  }
+
+  .login-shell__card {
+    padding: 20px 20px 28px;
+  }
+
+  .login-shell__title {
+    font-size: 22px;
+  }
+}
